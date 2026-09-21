@@ -12,6 +12,10 @@ categories:
 - event-modeling
 - architecture
 - eda
+series: event-sourcing
+series_stage: model
+series_components:
+- arch-event
 ---
 
 If a system sends three kinds of email, how many kinds of "delivered" does it need?

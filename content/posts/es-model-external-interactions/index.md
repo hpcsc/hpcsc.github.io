@@ -12,6 +12,11 @@ categories:
 - event-sourcing
 - architecture
 - eda
+series: event-sourcing
+series_stage: effect
+series_components:
+- arch-effect
+- arch-projection
 ---
 
 I have been working day-to-day with an event-sourced system in the past 1 year and I must say I really enjoy it. This is the 1st blog post among several that I plan to write about the insights I gained throughout the year

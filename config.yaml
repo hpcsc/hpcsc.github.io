@@ -79,6 +79,9 @@ menu:
     - name: "Categories"
       url: "/categories/"
       weight: 20
+    - name: "Series"
+      url: "/series/"
+      weight: 25
     - name: "Tags"
       url: "/tags/"
       weight: 30

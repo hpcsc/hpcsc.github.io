@@ -12,6 +12,11 @@ categories:
 - event-sourcing
 - architecture
 - eda
+series: event-sourcing
+series_stage: log
+series_components:
+- arch-store
+- arch-event
 ---
 
 In event sourcing, you can never retire old event versions. APIs let you migrate consumers, deprecate old versions, and eventually remove them. Events don't work that way. They accumulate indefinitely, and replay means processing every historical event. A `CustomerCreated` event from 2019 must be processable by code written in 2025.

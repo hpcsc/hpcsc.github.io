@@ -1,0 +1,20 @@
+{{ $series := .Params.series }}
+{{ if $series }}
+    {{ $landing := "" }}
+    {{ range .Site.RegularPages }}
+        {{ if and .Params.series_page (eq .Params.series $series) }}
+            {{ $landing = . }}
+        {{ end }}
+    {{ end }}
+    {{ $stageLabel := "" }}
+    {{ range .Site.Data.es_series.stages }}
+        {{ if eq .id $.Params.series_stage }}{{ $stageLabel = .label }}{{ end }}
+    {{ end }}
+    <aside class="series-banner">
+        <span class="series-banner__label">Series</span>
+        <span class="series-banner__title">
+            {{ if $landing }}<a href="{{ $landing.RelPermalink }}">{{ $landing.Title }}</a>{{ else }}{{ $series }}{{ end }}
+        </span>
+        {{ with $stageLabel }}<span class="series-banner__stage">{{ . }}</span>{{ end }}
+    </aside>
+{{ end }}

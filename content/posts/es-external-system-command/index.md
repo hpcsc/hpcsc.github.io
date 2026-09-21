@@ -12,6 +12,11 @@ categories:
 - event-sourcing
 - architecture
 - eda
+series: event-sourcing
+series_stage: effect
+series_components:
+- arch-command
+- arch-effect
 ---
 
 When an automation calls an external system, the command is the **intent** to make that call, decided before the call and written in your own language. The call itself, the request you send the vendor, and the response you get back are three other things. Conflating them is the most common modeling mistake at the boundary.

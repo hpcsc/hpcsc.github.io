@@ -1,0 +1,116 @@
+intro: "The shape of an event-sourced system. Click any component to see the posts that cover it."
+regions:
+  - group: write
+    label: "Write"
+    x: "0%"
+    y: "9%"
+    w: "47.5%"
+    h: "42%"
+  - group: read
+    label: "Read"
+    x: "64.5%"
+    y: "7%"
+    w: "32.5%"
+    h: "49%"
+  - group: react
+    label: "React"
+    x: "14%"
+    y: "68%"
+    w: "38%"
+    h: "18%"
+components:
+  - id: arch-command
+    label: "Command"
+    blurb: "Intent to change state"
+    group: write
+    kind: message
+    x: "8%"
+    y: "18%"
+  - id: arch-handler
+    label: "Command Handler"
+    blurb: "Loads and delegates"
+    group: write
+    x: "24%"
+    y: "18%"
+  - id: arch-aggregate
+    label: "Aggregate"
+    blurb: "Decides, enforces invariants"
+    group: write
+    x: "40%"
+    y: "18%"
+  - id: arch-event
+    label: "Event"
+    blurb: "A fact that happened"
+    group: write
+    kind: message
+    x: "40%"
+    y: "36%"
+  - id: arch-store
+    label: "Event Store"
+    blurb: "The append-only log"
+    group: log
+    shape: bar
+    x: "56%"
+    y: "38%"
+  - id: arch-projection
+    label: "Projection"
+    blurb: "Folds events into a view"
+    group: read
+    x: "90%"
+    y: "16%"
+  - id: arch-view
+    label: "View"
+    blurb: "Read model for queries"
+    group: read
+    x: "90%"
+    y: "42%"
+  - id: arch-query
+    label: "Query"
+    blurb: "Reads the view"
+    group: read
+    kind: message
+    x: "72%"
+    y: "42%"
+  - id: arch-reactor
+    label: "Reactor"
+    blurb: "Reacts, issues commands"
+    group: react
+    x: "40%"
+    y: "77%"
+  - id: arch-effect
+    label: "Effect"
+    blurb: "External system or outbox"
+    group: react
+    kind: message
+    x: "22%"
+    y: "77%"
+edges:
+  - from: arch-command
+    to: arch-handler
+  - from: arch-handler
+    to: arch-aggregate
+  - from: arch-aggregate
+    to: arch-event
+    label: "emits"
+  - from: arch-event
+    to: arch-store
+  - from: arch-store
+    to: arch-aggregate
+    label: "rehydrates"
+  - from: arch-store
+    to: arch-projection
+    label: "streams"
+  - from: arch-projection
+    to: arch-view
+    label: "builds"
+  - from: arch-query
+    to: arch-view
+  - from: arch-store
+    to: arch-reactor
+    label: "subscribes"
+  - from: arch-reactor
+    to: arch-effect
+  - from: arch-reactor
+    to: arch-command
+    label: "issues"
+    dashed: true

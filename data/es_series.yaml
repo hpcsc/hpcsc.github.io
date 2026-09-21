@@ -1,0 +1,9 @@
+stages:
+  - id: model
+    label: "The Model"
+  - id: log
+    label: "The Log"
+  - id: decision
+    label: "The Decision"
+  - id: effect
+    label: "The Effect"

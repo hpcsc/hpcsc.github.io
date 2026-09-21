@@ -12,6 +12,10 @@ categories:
 - event-sourcing
 - architecture
 - eda
+series: event-sourcing
+series_stage: decision
+series_components:
+- arch-aggregate
 ---
 
 Since working with event sourcing, especially when working with aggregates, I can't resist the feeling that something's contradicting in the way aggregates are modelled. It was not easy to put that feeling into words but I think today I already have some ideas of where that contradicting feeling comes from and hope that this post can captures it.

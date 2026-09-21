@@ -1,0 +1,96 @@
+{{ define "title" }}{{ .Title }}{{ end }}
+
+{{ define "head" }}
+    <link rel="stylesheet" href="{{ "css/es-series.css" | relLangURL }}">
+{{ end }}
+
+{{ define "content" }}
+    <div class="container">
+        <aside class="sidebar">
+            {{ partial "sidebar/profile.html" . }}
+            {{ partial "sidebar/navigation.html" . }}
+        </aside>
+
+        <main class="main-content">
+            {{ partial "nav.html" . }}
+
+            {{ $series := .Params.series }}
+            {{ $arch := .Site.Data.es_architecture }}
+
+            {{/* Every post that declares this series (the landing page itself is excluded) */}}
+            {{ $posts := slice }}
+            {{ range where .Site.RegularPages "Params.series" $series }}
+                {{ if not .Params.series_page }}
+                    {{ $posts = $posts | append . }}
+                {{ end }}
+            {{ end }}
+            {{ $posts = sort $posts "Date" }}
+
+            {{/* Architecture components with their posts */}}
+            {{ $archComponents := slice }}
+            {{ range $arch.components }}
+                {{ $cid := .id }}
+                {{ $cpages := where $posts "Params.series_components" "intersect" (slice $cid) }}
+                {{ $archComponents = $archComponents | append (merge . (dict "pages" (sort $cpages "Date"))) }}
+            {{ end }}
+
+            <article class="post-single esd">
+                <header class="post-header">
+                    <h1 class="post-title">{{ .Title }}</h1>
+                    <div class="post-meta"><span>{{ len $posts }} posts · interactive guide</span></div>
+                </header>
+
+                <p class="esd-intro">{{ $arch.intro }}</p>
+
+                <div class="esd-arch" data-arch>
+                    <svg class="esd-arch__edges" data-arch-edges aria-hidden="true"></svg>
+                    {{ range $arch.regions }}
+                        <div class="esd-arch__region esd-arch__region--{{ .group }}" style="--x:{{ .x }};--y:{{ .y }};--w:{{ .w }};--h:{{ .h }}">
+                            <span class="esd-arch__region-label">{{ .label }}</span>
+                        </div>
+                    {{ end }}
+                    {{ range $archComponents }}
+                        <button class="esd-arch__node esd-arch__node--{{ .group }}{{ if eq .shape "bar" }} esd-arch__node--bar{{ end }}{{ if eq .kind "message" }} esd-arch__node--message{{ end }}" data-stage="{{ .id }}" style="--x:{{ .x }};--y:{{ .y }}">
+                            <span class="esd-arch__node-count">{{ len .pages }}</span>
+                            <span class="esd-arch__node-label">{{ .label }}</span>
+                            <span class="esd-arch__node-blurb">{{ .blurb }}</span>
+                        </button>
+                    {{ end }}
+                </div>
+
+                <script type="application/json" data-arch-config>{{ dict "edges" $arch.edges | jsonify | safeJS }}</script>
+
+                <div class="esd-detail">
+                    <div class="esd-detail__hint" data-hint>
+                        <i class="far fa-hand-pointer"></i> Click a component above to see its posts.
+                    </div>
+                    {{ range $archComponents }}
+                        <div class="esd-detail__panel" data-panel="{{ .id }}" hidden>
+                            <div class="esd-detail__head">
+                                <span class="esd-detail__badge esd-detail__badge--{{ .group }}">{{ .label }}</span>
+                                <span class="esd-detail__blurb">{{ .blurb }}</span>
+                            </div>
+                            {{ if .pages }}
+                                <ul class="esd-posts">
+                                    {{ range .pages }}
+                                        <li class="esd-post">
+                                            <a class="esd-post__link" href="{{ .RelPermalink }}">
+                                                <span class="esd-post__title">{{ .Title }}</span>
+                                                {{ with .Params.description }}<span class="esd-post__desc">{{ . }}</span>{{ end }}
+                                                <span class="esd-post__meta">{{ .Date.Format "Jan 2, 2006" }}{{ if .ReadingTime }} · {{ .ReadingTime }} min read{{ end }}</span>
+                                            </a>
+                                        </li>
+                                    {{ end }}
+                                </ul>
+                            {{ else }}
+                                <p class="esd-detail__empty">No posts on this part yet.</p>
+                            {{ end }}
+                        </div>
+                    {{ end }}
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <script src="{{ "js/es-series.js" | relLangURL }}"></script>
+{{ end }}

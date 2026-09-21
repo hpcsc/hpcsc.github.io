@@ -12,6 +12,10 @@ categories:
 - event-sourcing
 - architecture
 - eda
+series: event-sourcing
+series_stage: effect
+series_components:
+- arch-reactor
 ---
 
 A recurring design question in event-sourced systems: a new event needs to trigger an effect that some existing reactor already produces. A reactor is the component that subscribes to events and reacts by issuing commands. Do you extend that reactor, or write a new one?

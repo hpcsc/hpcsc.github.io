@@ -1,0 +1,52 @@
+{{- define "title" -}}
+    {{ .Title }}
+{{- end }}
+
+{{ define "head" }}
+    <link rel="stylesheet" href="{{ "css/series.css" | relLangURL }}">
+{{ end }}
+
+{{ define "content" }}
+    <div class="container">
+        <aside class="sidebar">
+            {{ partial "sidebar/profile.html" . }}
+            {{ partial "sidebar/navigation.html" . }}
+        </aside>
+        
+        <main class="main-content">
+            {{ partial "nav.html" . }}
+                
+            <article class="post-single">
+                <header class="post-header">
+                    <h1 class="post-title">{{ .Title }}</h1>
+                    <div class="post-meta">
+                        <span>{{ .Date.Format "January 2, 2006" }}</span>
+                        {{ if .ReadingTime }}<span>{{ .ReadingTime }} min read</span>{{ end }}
+                    </div>
+                    {{ with .Params.tags }}
+                    <div class="post-tags">
+                        {{ range . }}
+                            <a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}" class="post-tag">{{ . }}</a>
+                        {{ end }}
+                        </div>
+                    {{ end }}
+                </header>
+
+                {{ partial "series/banner.html" . }}
+                    
+                <div class="post-content">
+                    {{ .Content }}
+                </div>
+
+                {{ partial "series/pager.html" . }}
+                
+                {{ with .Params.relatedPosts }}
+                    {{ partial "footer/related-posts.html" . }}
+                {{ end }}
+            </article>
+            
+            <!-- Disqus Comments -->
+            {{ partial "disqus.html" . }}
+        </main>
+    </div>
+{{ end }}
