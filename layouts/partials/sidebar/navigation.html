@@ -1,0 +1,14 @@
+{{ $hide := false }}
+{{ if eq .Kind "404" }}{{ $hide = true }}{{ end }}
+{{ if and .IsPage (or (eq .Type "page") (eq .Type "projects")) }}{{ $hide = true }}{{ end }}
+
+{{ if not $hide }}
+<nav class="nav-card">
+    <div class="nav-title">Browse</div>
+    <ul class="nav-list">
+        <li><a href="{{ "/categories/" | relLangURL }}">Categories</a></li>
+        <li><a href="{{ "/series/" | relLangURL }}">Series</a></li>
+        <li><a href="{{ "/tags/" | relLangURL }}">Tags</a></li>
+    </ul>
+</nav>
+{{ end }}

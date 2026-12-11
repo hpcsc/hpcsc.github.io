@@ -76,15 +76,9 @@ menu:
     - name: "Home"
       url: "/"
       weight: 10
-    - name: "Categories"
-      url: "/categories/"
-      weight: 20
-    - name: "Series"
-      url: "/series/"
-      weight: 25
-    - name: "Tags"
-      url: "/tags/"
-      weight: 30
     - name: "Projects"
       url: "/projects/"
-      weight: 40
+      weight: 20
+    - name: "About"
+      url: "/about/"
+      weight: 30
