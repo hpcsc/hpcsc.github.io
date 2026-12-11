@@ -1,0 +1,72 @@
+- name: emod
+  description: "A language and CLI for Event Modeling: write a system as a `.emod` file, check it for anti-patterns, and render it as a diagram."
+  language: Go
+  category: cli
+  url: https://github.com/hpcsc/emod
+  homepage: https://emod.saphix.app
+
+- name: feature-compose
+  description: Makes a new repository from a starter and the features you pick. It resolves each feature's dependencies and asks each question once.
+  language: Go
+  category: cli
+  url: https://github.com/hpcsc/feature-compose
+
+- name: gh-pipeline
+  description: "A GitHub CLI extension that shows the pipeline of a commit: every GitHub Actions run it triggered and which run started which."
+  language: Go
+  category: cli
+  url: https://github.com/hpcsc/gh-pipeline
+
+- name: kz
+  description: A tool like zoxide for Kubernetes contexts and namespaces.
+  language: Go
+  category: cli
+  url: https://github.com/hpcsc/kz
+
+- name: mutants
+  description: Mutation testing for Go, Python, Elixir, TypeScript and JavaScript. It finds the code your tests run but do not check.
+  language: Go
+  category: cli
+  url: https://github.com/hpcsc/mutants
+
+- name: vet
+  description: Judges a code change against a file of written rules. It reviews the diff with a model and reports any rule it violates.
+  language: Go
+  category: cli
+  url: https://github.com/hpcsc/vet
+
+- name: strata
+  description: A terminal UI to review a stack of git branches one at a time. Each branch shows only its own diff against the branch it sits on.
+  language: Go
+  category: tui
+  url: https://github.com/hpcsc/strata
+
+- name: svcview
+  description: "A terminal UI for your launchd services on macOS: state, PID, uptime, last exit, and each service's own status."
+  language: Go
+  category: tui
+  url: https://github.com/hpcsc/svcview
+
+- name: tmux-arrange
+  description: A tmux tool that rearranges sessions, windows and panes from a tree in a popup. You cut a window where it is and paste it where it belongs.
+  language: Go
+  category: tui
+  url: https://github.com/hpcsc/tmux-arrange
+
+- name: background
+  description: A tiny Go library that runs several top-level goroutines in one app. A runner handles shutdown signals and wait groups, and includes recurring jobs.
+  language: Go
+  category: library
+  url: https://github.com/hpcsc/background
+
+- name: push
+  description: A Go library that streams updates from a Go server to browsers over WebSockets. It handles dead connections, missed updates, slow readers, and auth that expires.
+  language: Go
+  category: library
+  url: https://github.com/hpcsc/push
+
+- name: testdatabuilder
+  description: Builds test data for Go tests. It fills every field of a value with random data, so a test sets only the fields it cares about.
+  language: Go
+  category: library
+  url: https://github.com/hpcsc/testdatabuilder

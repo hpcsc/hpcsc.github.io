@@ -1,0 +1,106 @@
+/* Projects showcase */
+
+.projects-group {
+    margin-top: 2.5rem;
+}
+
+.projects-group:first-of-type {
+    margin-top: 1.5rem;
+}
+
+.projects-group__title {
+    font-size: 1.3rem;
+    font-weight: 300;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+    border-left: 4px solid var(--primary-color);
+    padding-left: 1rem;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+}
+
+.project-card {
+    background: var(--card-background);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: var(--border-radius);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: all var(--transition-speed) ease;
+    box-sizing: border-box;
+}
+
+.project-card:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border-color: var(--primary-color);
+}
+
+.project-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.project-card__name {
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+.project-card__name a {
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.project-card__name a:hover {
+    color: var(--primary-color);
+}
+
+.project-card__lang {
+    font-size: 0.65rem;
+    padding: 0.15rem 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    color: var(--muted-text);
+    white-space: nowrap;
+}
+
+.project-card__desc {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--muted-text);
+    margin: 0;
+    flex: 1;
+}
+
+.project-card__links {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.project-card__links a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: opacity 0.2s ease;
+}
+
+.project-card__links a:hover {
+    opacity: 0.8;
+}
