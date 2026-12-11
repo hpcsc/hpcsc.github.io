@@ -1,4 +1,4 @@
-// Event sourcing series — interactive architecture diagram (page-scoped)
+// Event sourcing series: interactive architecture diagram (page-scoped)
 document.addEventListener('DOMContentLoaded', function () {
     var SVG_NS = 'http://www.w3.org/2000/svg';
     var nodes = document.querySelectorAll('.esd [data-stage]');
