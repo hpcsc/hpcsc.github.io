@@ -73,7 +73,7 @@ markup:
 # Menu configuration
 menu:
   main:
-    - name: "Home"
+    - name: "Posts"
       url: "/"
       weight: 10
     - name: "Projects"
