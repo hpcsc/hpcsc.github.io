@@ -3,7 +3,9 @@
 {{- end }}
 
 {{ define "head" }}
-    <link rel="stylesheet" href="{{ "css/series.css" | relLangURL }}">
+    {{ with resources.Get "css/series.css" | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+    {{ end }}
 {{ end }}
 
 {{ define "content" }}

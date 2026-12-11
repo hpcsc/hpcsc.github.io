@@ -1,7 +1,9 @@
 {{ define "title" }}{{ .Title }}{{ end }}
 
 {{ define "head" }}
-    <link rel="stylesheet" href="{{ "css/es-series.css" | relLangURL }}">
+    {{ with resources.Get "css/es-series.css" | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+    {{ end }}
 {{ end }}
 
 {{ define "content" }}
