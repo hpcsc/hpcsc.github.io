@@ -51,7 +51,7 @@ params:
     linkedin: "davidphuongnguyen"
 
   # Custom CSS files (optional)
-  # customCSS: ["/css/highlight.css", "/css/list.css"]
+  customCSS: ["/css/cards.css"]
 
 # Taxonomies configuration
 taxonomies:

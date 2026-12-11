@@ -1,0 +1,33 @@
+/* Make whole cards links, matching the category and tag cards */
+
+.post-card--compact {
+    position: relative;
+}
+
+.post-card--compact .post-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.post-card--compact .post-tags--inline {
+    position: relative;
+    z-index: 2;
+}
+
+.project-card {
+    position: relative;
+}
+
+.project-card__name a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.project-card__links {
+    position: relative;
+    z-index: 2;
+}

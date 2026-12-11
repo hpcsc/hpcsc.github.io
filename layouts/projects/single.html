@@ -46,16 +46,13 @@
                                             {{ with .language }}<span class="project-card__lang">{{ . }}</span>{{ end }}
                                         </header>
                                         <p class="project-card__desc">{{ .description }}</p>
+                                        {{ with .homepage }}
                                         <div class="project-card__links">
-                                            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">
-                                                <i class="fab fa-github"></i> GitHub
+                                            <a href="{{ . }}" target="_blank" rel="noopener noreferrer">
+                                                <i class="fas fa-external-link-alt"></i> Website
                                             </a>
-                                            {{ with .homepage }}
-                                                <a href="{{ . }}" target="_blank" rel="noopener noreferrer">
-                                                    <i class="fas fa-external-link-alt"></i> Website
-                                                </a>
-                                            {{ end }}
                                         </div>
+                                        {{ end }}
                                     </article>
                                 {{ end }}
                             </div>
